@@ -1,14 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@700&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Manrope', sans-serif;
-  --font-display: 'Plus Jakarta Sans', sans-serif;
-  --color-forest: #192820;
-  --color-lime: #d5f573;
-  --color-paper: #f6f4ed;
-  --color-muted: #485549;
-  --color-line: #d5dacf;
+  --font-sans: 'Barlow', sans-serif;
+  --font-display: 'Barlow Condensed', sans-serif;
+  --color-navy: #143a52;
+  --color-night: #161a20;
+  --color-brown: #2a1f1a;
+  --color-mustard: #e3ac1c;
+  --color-gold: #ffb61c;
 }
 
 @layer base {
@@ -19,8 +19,8 @@
   }
 
   body {
-    background: var(--color-paper);
-    color: var(--color-forest);
+    background: var(--color-night);
+    color: white;
   }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
