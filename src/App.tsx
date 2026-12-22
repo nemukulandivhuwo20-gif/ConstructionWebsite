@@ -117,11 +117,11 @@ export default function App() {
     <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-gold focus:p-4 focus:text-night">Skip to content</a>
     <header className="relative z-20 bg-navy text-white">
       <div className={`${wrap} flex min-h-[60px] items-center justify-between gap-4`}>
-        <a href="#top" className="inline-flex min-h-11 items-center text-lg font-semibold">Zurco Construction</a>
+        <a href="#top" className="inline-flex min-h-11 items-center text-2xl leading-tight font-semibold sm:text-3xl lg:text-4xl">Zurco Construction</a>
         <nav aria-label="Main navigation" className="hidden items-center gap-6 sm:flex">
           {links.map(([label, to]) => <a key={to} className="inline-flex min-h-11 items-center text-base hover:text-gold" href={to}>{label}</a>)}
         </nav>
-        <button ref={menuToggle} type="button" className="grid size-11 cursor-pointer place-items-center text-white sm:hidden" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-controls="mobile-nav" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
+        <button ref={menuToggle} type="button" className="grid size-11 shrink-0 cursor-pointer place-items-center text-white sm:hidden" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-controls="mobile-nav" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
       </div>
       <nav id="mobile-nav" aria-label="Mobile navigation" hidden={!menuOpen} className="absolute inset-x-0 top-full border-t border-white/20 bg-navy px-5 pb-5 sm:hidden" onKeyDown={event => { if (event.key === 'Escape') { setMenuOpen(false); menuToggle.current?.focus() } }}>
         {links.map(([label, to]) => <a key={to} onClick={() => {
