@@ -1,9 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', sans-serif;
+  --font-display: 'Plus Jakarta Sans', sans-serif;
+  --color-forest: #192820;
+  --color-lime: #d5f573;
+  --color-paper: #f6f4ed;
+  --color-muted: #485549;
+  --color-line: #d5dacf;
+}
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-forest);
   }
 
   :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
