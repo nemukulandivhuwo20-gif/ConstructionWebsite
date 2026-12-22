@@ -4,9 +4,9 @@ import type { ReactNode } from 'react'
 const phone = 'tel:+27824626755'
 const email = 'mailto:zurcoconstruction@gmail.com'
 const facebook = 'https://www.facebook.com/zurcoconstruction/'
-const directions = 'https://www.google.com/maps/search/?api=1&query=29+Breda+St,+Louis+Trichardt,+0920'
+const directions = 'https://www.google.com/maps/dir/?api=1&destination=29+Breda+St,+Louis+Trichardt,+0920,+South+Africa'
 const wrap = 'mx-auto w-full px-5 sm:px-[5%]'
-const button = 'inline-flex min-h-12 items-center justify-center rounded-sm px-5 py-2.5 text-base leading-tight font-semibold transition-colors'
+const button = 'inline-flex min-h-12 items-center justify-center rounded-sm px-5 py-2.5 text-base leading-tight font-semibold transition motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0'
 const goldButton = `${button} bg-gold text-night hover:bg-[#ffd06a]`
 const outlineButton = `${button} border-2 border-white text-white hover:bg-white hover:text-night`
 const heading = 'font-display text-[42px] font-bold leading-[1.03] lg:text-[54px]'
@@ -69,11 +69,11 @@ function PhotoFrame({ photo, open, shape, eager, className = '' }: { photo: Phot
 }
 
 function PhotoSection({ id, label, backdrop, inset, open, right = false, eager = false, children }: { id?: string; label: string; backdrop: Photo; inset: Photo; open: (photo: Photo) => void; right?: boolean; eager?: boolean; children: ReactNode }) {
-  return <section id={id} aria-labelledby={label} className="relative isolate overflow-hidden border-b-4 border-gold bg-night text-white">
+  return <section id={id} tabIndex={id ? -1 : undefined} aria-labelledby={label} className="relative isolate overflow-hidden border-b-4 border-gold bg-night text-white">
     <div className="absolute inset-0 -z-20"><Picture photo={backdrop} eager={eager} className="object-center" /></div>
     <div className={`absolute inset-y-0 -z-10 bg-night/85 max-sm:inset-x-0 sm:w-[52%] ${right ? 'right-0' : 'left-0'}`} />
     <div className={`relative flex min-h-[540px] flex-col justify-center gap-8 px-5 py-12 sm:min-h-[640px] sm:px-[5%] lg:min-h-[680px] ${right ? 'sm:items-end' : 'sm:items-start'}`}>
-      <div className="w-full max-w-sm sm:w-[34%] sm:max-w-none lg:max-w-lg">
+      <div className={`w-full max-w-sm sm:w-[34%] sm:max-w-none lg:max-w-lg ${eager ? '' : 'scroll-lift'}`}>
         <HomeMark />
         {children}
       </div>
@@ -113,6 +113,7 @@ export default function App() {
   }
 
   return <div id="top">
+    <div aria-hidden="true" className="scroll-progress pointer-events-none fixed inset-x-0 top-0 z-40 hidden h-1 origin-left bg-gold" />
     <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-gold focus:p-4 focus:text-night">Skip to content</a>
     <header className="relative z-20 bg-navy text-white">
       <div className={`${wrap} flex min-h-[60px] items-center justify-between gap-4`}>
@@ -123,14 +124,17 @@ export default function App() {
         <button ref={menuToggle} type="button" className="grid size-11 cursor-pointer place-items-center text-white sm:hidden" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-controls="mobile-nav" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} /></button>
       </div>
       <nav id="mobile-nav" aria-label="Mobile navigation" hidden={!menuOpen} className="absolute inset-x-0 top-full border-t border-white/20 bg-navy px-5 pb-5 sm:hidden" onKeyDown={event => { if (event.key === 'Escape') { setMenuOpen(false); menuToggle.current?.focus() } }}>
-        {links.map(([label, to]) => <a key={to} onClick={() => setMenuOpen(false)} className="flex min-h-12 items-center border-b border-white/20 text-base font-semibold" href={to}>{label}</a>)}
+        {links.map(([label, to]) => <a key={to} onClick={() => {
+          setMenuOpen(false)
+          document.getElementById(to.slice(1))?.focus({ preventScroll: true })
+        }} className="flex min-h-12 items-center border-b border-white/20 text-base font-semibold" href={to}>{label}</a>)}
         <a href={phone} className={`${goldButton} mt-4`}>Call now</a>
       </nav>
     </header>
 
-    <main id="main">
+    <main id="main" tabIndex={-1}>
       <PhotoSection label="hero-title" backdrop={photos.hero} inset={photos.deck} open={openPhoto} eager>
-        <h1 id="hero-title" className={heading}>Build your<br />dream house</h1>
+        <h1 id="hero-title" className={heading}>Build your<br /><span className="hero-type inline-block">dream house</span></h1>
         <p className="mt-4 max-w-[280px] text-base leading-relaxed">Homes, commercial buildings, shop fittings and insurance claim work in Louis Trichardt.</p>
         <div className="mt-4 flex w-fit flex-col items-start">
           <a href="#contact" className="inline-flex min-h-11 items-end pb-1 font-semibold hover:underline">Contact us</a>
@@ -143,7 +147,7 @@ export default function App() {
         <div className="mx-auto mb-12 grid w-full max-w-[555px] grid-cols-2 justify-items-center gap-3 px-5 sm:mb-14 sm:gap-4">
           {featured.map((photo, i) => <PhotoFrame key={photo.file} photo={photo} open={openPhoto} shape="hex" className={`max-w-[240px] ${i === 2 ? 'col-span-2 w-[calc(50%_-_6px)] sm:w-[calc(50%_-_8px)]' : 'w-full'}`} />)}
         </div>
-        <div className={`${wrap} grid max-w-[1220px] gap-8 sm:grid-cols-2 sm:gap-10 lg:gap-24`}>
+        <div className={`${wrap} scroll-lift grid max-w-[1220px] gap-8 sm:grid-cols-2 sm:gap-10 lg:gap-24`}>
           <div>
             <h2 id="why-title" className="inline-block rounded-xl bg-brown px-5 py-1 font-display text-[30px] leading-tight font-bold text-white">Why choose us</h2>
             <ul className="mt-6 space-y-5 text-base leading-relaxed">
@@ -157,7 +161,7 @@ export default function App() {
       </section>
 
       <section className="grid border-b-4 border-gold bg-night sm:min-h-[640px] sm:grid-cols-[52%_48%] lg:min-h-[680px]" aria-labelledby="site-title">
-          <div className="flex flex-col items-start justify-center px-5 py-12 sm:pl-[9.6%]">
+          <div className="scroll-lift flex flex-col items-start justify-center px-5 py-12 sm:pl-[9.6%]">
             <HomeMark />
             <h2 id="site-title" className={heading}>On site</h2>
             <p className="mt-4 max-w-[330px] text-base leading-relaxed">Have a building project in mind? Get in touch and tell us about it.</p>
