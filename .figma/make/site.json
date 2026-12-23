@@ -1,1 +1,11 @@
-{}
+{
+  "title": "Zurco Construction",
+  "description": "Showcases Zurco Construction’s home and commercial building, shop fitting, kitchen, pool, and insurance claim services in Louis Trichardt, with work samples and contact details.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
