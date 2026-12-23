@@ -205,7 +205,7 @@ export default function App() {
         <a className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-gold" href={phone}>+27 82 462 6755</a>
         <a className="inline-flex min-h-11 items-center break-all underline underline-offset-2 hover:text-gold" href={email}>zurcoconstruction@gmail.com</a>
         <a className="inline-flex min-h-11 items-center hover:text-gold" href={directions} target="_blank" rel="noreferrer">29 Breda St, Louis Trichardt, 0920</a>
-        <p className="mt-1 w-full border-t border-white/25 pt-4 text-sm">Built by <span className="font-semibold">Nemukula Ndiwo</span></p>
+        <p className="mt-1 w-full border-t border-white/25 pt-4 text-sm">Built by <span className="font-semibold">Nemukula Ndivhuwo</span></p>
       </div>
     </footer>
 
